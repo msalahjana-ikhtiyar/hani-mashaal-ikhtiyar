@@ -107,6 +107,32 @@ body.locked{overflow:hidden;height:100vh}
 #story .stack{display:block}
 #story img.sl{display:block;width:100%;height:auto;margin:0 auto 7px}
 #story .enter-wrap{margin:26px 16px 6px;text-align:center}
+/* ===== زر مضي بحلقة متحركة (تستخدم مع #startBtn و #story .enter) ===== */
+@property --ga{syntax:'<angle>';inherits:false;initial-value:0deg}
+.btn-glow{position:relative; isolation:isolate; animation:btnGlowPulse 3.6s ease-in-out infinite}
+.btn-glow::before{
+  content:""; position:absolute; inset:-6px; padding:2px; border-radius:999px; pointer-events:none;
+  background:conic-gradient(from var(--ga),
+     rgba(214,178,92,.42) 0deg, rgba(214,178,92,.42) 200deg,
+     rgba(228,199,126,.9) 285deg, #FFF9E6 335deg, rgba(214,178,92,.42) 360deg);
+  filter:drop-shadow(0 0 3px rgba(228,199,126,.55));
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite:exclude;
+  animation:btnRingSpin 3.8s linear infinite;
+}
+@keyframes btnRingSpin{from{--ga:0deg}to{--ga:360deg}}
+@keyframes btnGlowPulse{
+  0%,100%{box-shadow:0 14px 32px rgba(200,164,74,.30)}
+  50%{box-shadow:0 16px 44px rgba(214,178,92,.58), 0 0 0 6px rgba(228,199,126,.13)}
+}
+@media (prefers-reduced-motion: reduce){
+  .btn-glow, #startBtn.btn-glow, #story .enter.btn-glow{animation:none; box-shadow:0 14px 34px rgba(200,164,74,.42)}
+  .btn-glow::before, #startBtn.btn-glow::before, #story .enter.btn-glow::before{
+    animation:none; --ga:120deg; filter:drop-shadow(0 0 4px rgba(228,199,126,.5));
+  }
+}
 #story .enter{
   font-family:inherit; font-size:19px; font-weight:800; color:#2A1C04; cursor:pointer;
   padding:17px 46px; border:0; border-radius:999px;
@@ -301,7 +327,7 @@ body.locked{overflow:hidden;height:100vh}
 <div class="ip">وحضرتك أكتر واحد عارف أرض الواقع، فاختيارك هو اللي هيخلي النظام ينجح ويشرف اسم صيدلياتك.</div>
 <div class="ip last">مش هطلب منك أكتر من كده. علّم على اللي عايزه، والباقي عليّ.</div>
 </div></div></div>
-  <button id="startBtn" type="button">ابدأ الاختيار</button>
+  <button id="startBtn" class="btn-glow" type="button">ابدأ الاختيار</button>
   <a id="pdfBtn" href="mashaal-file.pdf" target="_blank" rel="noopener">لو في وقت اقرأ الملف</a>
 </div>
 
@@ -329,7 +355,7 @@ body.locked{overflow:hidden;height:100vh}
 </div>
 <div class="enter-wrap">
   <p class="enter-ded">ما ده إلا أقل القليل في حق دكتور هاني وأستاذ فتحي — شكرًا لكم.</p>
-  <button id="enterBtn" class="enter" type="button">دخول الاختيارات</button>
+  <button id="enterBtn" class="enter btn-glow" type="button">دخول الاختيارات</button>
   <p class="enter-hint">٧٨ بند متاح &bull; اختار اللي يناسب صيدليتك</p>
 </div>
 </div>
