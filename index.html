@@ -95,12 +95,61 @@ body.locked{overflow:hidden;height:100vh}
 #startBtn:active{transform:scale(.97)}
 #pdfBtn{
   flex:0 0 auto; z-index:6; display:inline-block; text-decoration:none; text-align:center;
-  margin:0 auto 14px; padding:10px 22px; border-radius:999px;
+  margin:20px auto 16px; padding:10px 22px; border-radius:999px;
   font-family:inherit; font-size:14.5px; font-weight:700; color:var(--ink);
   background:#fff; border:1px solid #CFD8E4; box-shadow:0 4px 14px rgba(11,31,58,.07);
 }
 #pdfBtn:active{transform:scale(.97)}
 #pdfBtn:visited{color:var(--ink)}
+/* ===== زر الإنذار الأحمر (زر «لو في وقت اقرأ الملف») ===== */
+#pdfBtn.btn-alarm{
+  border:2px solid rgba(214,32,32,.62);
+  box-shadow:
+    0 0 0 3px rgba(226,60,60,.30),
+    0 3px 16px rgba(232,72,72,.55),
+    0 9px 38px rgba(214,38,38,.42),
+    0 14px 70px rgba(190,24,24,.26),
+    0 6px 18px rgba(11,31,58,.10);
+  animation:pdfAlarm 1.7s ease-in-out infinite;
+}
+#pdfBtn.btn-alarm::after{
+  content:""; position:absolute; inset:-4px; border-radius:999px; pointer-events:none;
+  border:2px solid rgba(232,52,52,.72);
+  box-shadow:0 0 16px rgba(240,60,60,.70), inset 0 0 12px rgba(240,60,60,.26);
+  animation:pdfAlarmRing 1.7s ease-in-out infinite;
+}
+#pdfBtn.btn-alarm{position:relative}
+@keyframes pdfAlarm{
+  0%,100%{box-shadow:
+    0 0 0 4px rgba(226,50,50,.42),
+    0 3px 20px rgba(238,64,64,.75),
+    0 10px 46px rgba(220,34,34,.55),
+    0 18px 90px rgba(196,20,20,.38),
+    0 6px 18px rgba(11,31,58,.10)}
+  50%{box-shadow:
+    0 0 0 9px rgba(246,74,74,.72),
+    0 5px 30px rgba(255,96,96,1),
+    0 16px 70px rgba(230,38,38,.92),
+    0 26px 140px rgba(198,18,18,.70),
+    0 8px 22px rgba(11,31,58,.12)}
+}
+@keyframes pdfAlarmRing{
+  0%,100%{border-color:rgba(226,60,60,.38); opacity:.75}
+  50%{border-color:rgba(255,96,96,.95); opacity:1}
+}
+@media (prefers-reduced-motion: reduce){
+  #pdfBtn.btn-alarm{
+    animation:none;
+    border-color:rgba(206,44,44,.55);
+    box-shadow:
+      0 0 0 7px rgba(236,60,60,.60),
+      0 4px 26px rgba(248,76,76,.92),
+      0 14px 60px rgba(220,34,34,.72),
+      0 20px 110px rgba(196,20,20,.50),
+      0 6px 18px rgba(11,31,58,.10);
+  }
+  #pdfBtn.btn-alarm::after{animation:none;border-color:rgba(232,70,70,.85);opacity:1}
+}
 
 /* ============ الصفحة الطويلة (صور التصميم مقطّعة ومركّبة) ============ */
 #story{max-width:560px;margin:0 auto;padding:0 0 34px;background:#F7FBFC}
@@ -355,7 +404,7 @@ body.locked{overflow:hidden;height:100vh}
 <div class="ip last">مش هطلب منك أكتر من كده. علّم على اللي عايزه، والباقي عليّ.</div>
 </div></div></div>
   <button id="startBtn" class="btn-glow" type="button">ابدأ الاختيار</button>
-  <a id="pdfBtn" href="read1.html" target="_blank" rel="noopener">لو في وقت اقرأ الملف</a>
+  <a id="pdfBtn" class="btn-alarm" href="read1.html" target="_blank" rel="noopener">لو في وقت اقرأ الملف</a>
 </div>
 
 <div id="story"><div class="stack">
